@@ -1,0 +1,4 @@
+backup/
+*.bin
+secrets.yaml
+.esphome/
