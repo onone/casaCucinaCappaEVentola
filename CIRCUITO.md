@@ -43,7 +43,7 @@ Le altre richieste sono coperte senza altro hardware:
 
 > ⚠️ **Il Sonoff deve essere STACCATO dalla 230 V** per tutta la durata del collegamento al programmatore. Non collegare mai insieme la rete e la USB.
 
-Il programmatore è quello di `test-esp32`: Adafruit CP2102N Friend + AMS1117 3,3 V, connettore J2 sulla millefori. **Su J2 TX e RX sono già incrociati**, quindi ogni filo va al pad del Sonoff con lo stesso nome.
+Il programmatore è quello di `test-esp32`: Adafruit CP2102N Friend + AMS1117 3,3 V, connettore J2 sulla millefori. **Con il Sonoff TX e RX vanno incrociati**: RX0 del programmatore (G24) va al TX del Sonoff, TX0 (H24) al RX. Verificato sul campo il 27/11/2026: il flash funziona solo così, e la prova del ponticello ha confermato che il 2° foro di J1 è RX (GPIO3). La nota "già incrociati" di `test-esp32` non vale per questo collegamento.
 
 ### Piedinatura di J1 (Sonoff visto dal lato componenti, pulsante in basso)
 
@@ -76,8 +76,8 @@ Salda in J1 una strip maschio a 4 pin (passo 2,54 mm). Il quinto foro resta vuot
 | --- | --- | --- |
 | E24 | 3V3 | 3V3 (quadrato) |
 | F24 | GND | GND |
-| G24 | RX0 | **RX** |
-| H24 | TX0 | **TX** |
+| G24 | RX0 | **TX** (3° foro) |
+| H24 | TX0 | **RX** (2° foro) |
 | I24 | EN | *non collegato* |
 | J24 | IO0 | *non collegato* (si usa il pulsante del Sonoff) |
 
@@ -86,8 +86,8 @@ Salda in J1 una strip maschio a 4 pin (passo 2,54 mm). Il quinto foro resta vuot
  ┌──────────────┐                  ┌───────────────────────────┐
  │              │                  │  ○  5° foro  (libero)     │
  │ F24  GND  ───┼──────────────────┼─ ○  GND                   │
- │ H24  TX0  ───┼──────────────────┼─ ○  TX                    │
- │ G24  RX0  ───┼──────────────────┼─ ○  RX                    │
+ │ G24  RX0  ───┼──────────────────┼─ ○  TX                    │
+ │ H24  TX0  ───┼──────────────────┼─ ○  RX                    │
  │ E24  3V3  ───┼──────────────────┼─ □  3V3  (pad quadrato)   │
  │ I24  EN       (libero)          │                           │
  │ J24  IO0      (libero)          │  [PULSANTE] ← GPIO0 a GND │
